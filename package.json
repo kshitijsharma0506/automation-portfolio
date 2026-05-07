@@ -1,0 +1,17 @@
+{
+  "name": "automation-labs-portfolio",
+  "version": "1.0.0",
+  "description": "AUTOMATION.LABS - Automation Expert Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build needed for static site'"
+  },
+  "keywords": ["automation", "portfolio", "ghl", "make.com", "n8n", "zapier"],
+  "author": "Kshitij Sharma",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kshitijsharma0506/automation-portfolio"
+  }
+}

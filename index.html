@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOMATION.LABS - Automation Expert Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00FF64;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Grid Background - Enhanced */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(0, 255, 100, 0.05) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(0, 255, 100, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 2px, transparent 2px),
+                linear-gradient(0deg, rgba(0, 255, 255, 0.02) 2px, transparent 2px);
+            background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
+            z-index: -2;
+            animation: gridShift 40s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 50px 50px, 50px 50px, 100px 100px, 100px 100px; }
+        }
+
+        /* Nebula Effects - Enhanced */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .nebula-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 100, 0.4), transparent);
+            top: -200px;
+            left: -150px;
+            animation: float 25s ease-in-out infinite;
+            opacity: 0.15;
+        }
+
+        .nebula-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.3), transparent);
+            bottom: -150px;
+            right: -100px;
+            animation: float 30s ease-in-out infinite reverse;
+            opacity: 0.12;
+        }
+
+        .nebula-3 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 255, 100, 0.2), transparent);
+            top: 50%;
+            right: -200px;
+            animation: float 35s ease-in-out infinite;
+            opacity: 0.1;
+        }
+
+        .nebula-4 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.25), transparent);
+            bottom: 20%;
+            left: -100px;
+            animation: float 28s ease-in-out infinite reverse;
+            opacity: 0.11;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00FF64;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 4s infinite;
+            box-shadow: 0 0 4px rgba(0, 255, 100, 0.8);
+        }
+
+        .particle.cyan {
+            background: #00FFFF;
+            box-shadow: 0 0 4px rgba(0, 255, 255, 0.8);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; }
+            25% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+            75% { opacity: 0.4; }
+        }
+
+        /* Mouse Glow Effect */
+        .mouse-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 100, 0.2), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(40px);
+            display: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(0, 255, 100, 0.3);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00FF64;
+            letter-spacing: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 10px #00FF64; }
+            50% { text-shadow: 0 0 20px #00FF64, 0 0 30px #00FFFF; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #00FF64;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-bottom: 2px solid #00FF64;
+            text-shadow: 0 0 10px #00FF64;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 80px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 0 20px #00FF64;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #00FFFF;
+            margin-bottom: 40px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            background: transparent;
+            color: #00FF64;
+            border: 2px solid #00FF64;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #00FF64;
+            color: #000;
+            box-shadow: 0 0 20px #00FF64;
+            transform: scale(1.05);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 60px;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 0 0 15px #00FF64;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.1), rgba(0, 255, 255, 0.05));
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 100, 0.1), transparent);
+            animation: shine 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .project-card:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.2), rgba(0, 255, 255, 0.1));
+            border-color: #00FF64;
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 255, 100, 0.3);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(0, 255, 100, 0.2);
+            color: #00FF64;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #00FF64;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            color: #00FF64;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #00FFFF;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #00FF64;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .project-link:hover {
+            text-shadow: 0 0 10px #00FF64;
+        }
+
+        /* Tech Arsenal Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .tech-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.1), rgba(0, 255, 255, 0.05));
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 100, 0.1), transparent);
+            animation: shine 3s infinite;
+            pointer-events: none;
+        }
+
+        .tech-item:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.2), rgba(0, 255, 255, 0.1));
+            border-color: #00FF64;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .tech-item p {
+            font-size: 13px;
+            color: #00FFFF;
+            font-weight: 500;
+        }
+
+        /* Metrics Section */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.15), rgba(0, 255, 255, 0.05));
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.25), rgba(0, 255, 255, 0.1));
+            border-color: #00FF64;
+            transform: scale(1.05);
+        }
+
+        .metric-number {
+            font-size: 42px;
+            color: #00FF64;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #00FF64;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #00FFFF;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: #000;
+            margin: 20px auto;
+            padding: 40px;
+            border: 1px solid rgba(0, 255, 100, 0.5);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            color: #00FF64;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            color: #00FF64;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            text-shadow: 0 0 10px #00FF64;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 255, 100, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .resume-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .resume-section {
+            margin-bottom: 30px;
+        }
+
+        .resume-section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #00FF64;
+            border-left: 3px solid #00FF64;
+            padding-left: 10px;
+        }
+
+        .resume-item {
+            margin-bottom: 15px;
+        }
+
+        .resume-item h3 {
+            color: #00FFFF;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .resume-item p {
+            color: #00FF64;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Contact Form - Static Bottom Section */
+        #contact-section {
+            position: static;
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.1), rgba(0, 255, 255, 0.05));
+            border: 2px solid rgba(0, 255, 100, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 0 auto;
+            max-width: 900px;
+            z-index: 2;
+            display: block;
+        }
+
+        #contact-section h2 {
+            font-size: 36px !important;
+            text-align: center !important;
+            margin-bottom: 30px !important;
+            text-shadow: 0 0 15px #00FF64 !important;
+        }
+
+        @media (max-width: 768px) {
+            #contact-section {
+                padding: 30px;
+                border-radius: 15px;
+            }
+        }
+
+        #contact-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #contact-section::-webkit-scrollbar-track {
+            background: rgba(0, 255, 100, 0.1);
+            border-radius: 10px;
+        }
+
+        #contact-section::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 100, 0.3);
+            border-radius: 10px;
+        }
+
+        #contact-section::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 100, 0.5);
+        }
+
+        .close-contact {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #00FF64;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-contact:hover {
+            text-shadow: 0 0 10px #00FF64;
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #00FF64;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: #00FF64;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00FF64;
+            box-shadow: 0 0 10px rgba(0, 255, 100, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            color: #00FF64;
+            border: 2px solid #00FF64;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: #00FF64;
+            color: #000;
+            box-shadow: 0 0 20px #00FF64;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            color: #00FF64;
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 255, 100, 0.1);
+            border: 1px solid #00FF64;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 80px;
+            border-top: 1px solid rgba(0, 255, 100, 0.3);
+            color: #00FFFF;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero {
+                padding: 40px 30px;
+            }
+
+            section {
+                padding: 60px 30px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+
+            #contact-section {
+                padding: 25px;
+                margin-top: 60px !important;
+                margin-bottom: 40px !important;
+            }
+
+            footer {
+                padding: 40px 30px;
+            }
+
+            .projects-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="nebula nebula-4"></div>
+    <div class="particles"></div>
+    <div class="mouse-glow"></div>
+
+    <nav>
+        <div class="logo">⚡ AUTOMATION.LABS</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#tech">Stack</a></li>
+            <li><a href="#stats">Stats</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>BUILD THE FUTURE<br>AUTOMATE IT ALL</h1>
+            <p>Expert automation solutions across GHL, Make.com, n8n, Zapier & more</p>
+            <div class="cta-buttons">
+                <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">Projects</button>
+                <button class="btn" onclick="openResume()">Resume</button>
+                <button class="btn" onclick="scrollToContact()">Hire Me</button>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Missions</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-tag">◆ CRM AUTOMATION</div>
+                    <h3>CRM Nexus System</h3>
+                    <p>Complete GoHighLevel implementation with 5+ automated workflows, lead scoring, and multi-channel campaigns processing 450+ leads monthly.</p>
+                    <a href="#" class="project-link">🔗 github.com/ghl-crm-nexus</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">⬡ API INTEGRATION</div>
+                    <h3>API Data Extractor</h3>
+                    <p>Complex Make.com scenarios extracting nested API data with real-time Google Sheets sync, reducing manual work from 2 hours to 2 minutes daily.</p>
+                    <a href="#" class="project-link">🔗 github.com/api-data-pipeline</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">⧬ MULTI-PLATFORM</div>
+                    <h3>WhatsApp Bot Network</h3>
+                    <p>GoHighLevel + n8n orchestration for B2B onboarding with 92% automation rate, handling verification, training, and order integration seamlessly.</p>
+                    <a href="#" class="project-link">🔗 github.com/whatsapp-bot-nexus</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">▲ WORKFLOW DESIGN</div>
+                    <h3>Workflow Architecture</h3>
+                    <p>12 interconnected n8n workflows managing 8,500+ API calls daily across Stripe, GitHub, Slack, HubSpot with 99.8% uptime and zero manual data entry.</p>
+                    <a href="#" class="project-link">🔗 github.com/n8n-workflow-system</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">■ GROWTH STACK</div>
+                    <h3>Marketing Matrix</h3>
+                    <p>Multi-platform automation connecting Make.com, Zapier, Smartlead, GHL & Meta Ads. Deployed 24+ campaigns generating 1,200 qualified leads monthly at $4.50 CPL.</p>
+                    <a href="#" class="project-link">🔗 github.com/marketing-automation-stack</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">◈ NOTIFICATIONS</div>
+                    <h3>Email-SMS Alert System</h3>
+                    <p>Airtable + Zapier integration automating multi-channel notifications with intelligent routing, custom templates, and performance tracking for 15+ business processes.</p>
+                    <a href="#" class="project-link">🔗 github.com/email-sms-automation</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech">
+            <h2>Tech Arsenal</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="tech-icon">◆</span>
+                    <p>GoHighLevel</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">⬡</span>
+                    <p>Make.com</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">⧬</span>
+                    <p>Zapier</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">▲</span>
+                    <p>n8n</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">■</span>
+                    <p>Airtable</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">◈</span>
+                    <p>Google Sheets</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">●</span>
+                    <p>Shopify</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">✦</span>
+                    <p>Stripe</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">◇</span>
+                    <p>Slack</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">⬢</span>
+                    <p>APIs</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats">
+            <h2>Performance Metrics</h2>
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-number">98%</div>
+                    <div class="metric-label">Client Satisfaction</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">73%</div>
+                    <div class="metric-label">Repeat Business Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">5+</div>
+                    <div class="metric-label">Featured Projects</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">3+</div>
+                    <div class="metric-label">Years Experience</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section - At Bottom -->
+        <section id="contact-section" style="margin-top: 80px; margin-bottom: 60px;">
+            <h2>Get In Touch</h2>
+            <div class="success-message" id="successMessage">
+                ✅ Message sent! I'll reply within 24 hours.
+            </div>
+            <form id="contactForm" onsubmit="submitForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Tell me about your automation needs..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Resume Modal -->
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeResume()">&times;</span>
+            <div class="resume-header">
+                <h1>KSHITIJ SHARMA</h1>
+                <p style="color: #00FFFF; margin-bottom: 5px;">Automation Expert | Business Process Integration Specialist</p>
+                <p style="color: #00FFFF; font-size: 12px;">📧 kshitijsharmakota@gmail.com | 🌍 UTC+5:30 (IST) | Available: 20-40 hrs/week</p>
+            </div>
+
+            <div class="resume-section">
+                <h2>PROFESSIONAL SUMMARY</h2>
+                <p style="color: #00FFFF; line-height: 1.8;">
+                    Business automation expert with 3+ years of experience designing and implementing end-to-end automation solutions across GoHighLevel, Make.com, Zapier, n8n, and Airtable. Proven track record of delivering complex integrations that drive measurable business impact: 98% client satisfaction, 73% repeat business rate, and 15+ clients served across SaaS, E-commerce, Marketing, and Financial Services industries.
+                </p>
+            </div>
+
+            <div class="resume-section">
+                <h2>CORE EXPERTISE</h2>
+                <div class="resume-item">
+                    <h3>CRM Automation</h3>
+                    <p>GoHighLevel, Pipedrive, HubSpot</p>
+                </div>
+                <div class="resume-item">
+                    <h3>Workflow Design</h3>
+                    <p>Make.com, Zapier, n8n, Airtable</p>
+                </div>
+                <div class="resume-item">
+                    <h3>API Integration</h3>
+                    <p>REST APIs, Webhooks, OAuth, Graph APIs</p>
+                </div>
+                <div class="resume-item">
+                    <h3>E-commerce</h3>
+                    <p>Shopify, WooCommerce, Stripe integration</p>
+                </div>
+                <div class="resume-item">
+                    <h3>Data Management</h3>
+                    <p>Google Sheets, SQL, Airtable databases</p>
+                </div>
+                <div class="resume-item">
+                    <h3>Marketing Automation</h3>
+                    <p>Brevo, Smartlead, Meta Ads, Google Ads</p>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h2>PROFESSIONAL EXPERIENCE</h2>
+                <div class="resume-item">
+                    <h3>GHL CRM & Sales Funnel Setup | GoHighLevel Expert Implementation</h3>
+                    <p>Marketing Agency | 3 weeks | $2,000 | Completed: April 2026</p>
+                    <p style="margin-top: 8px;">• Implemented complete GoHighLevel CRM with 5+ automated workflow sequences<br/>
+                       • Integrated Stripe for payment processing and third-party tools via Zapier/Make.com<br/>
+                       • Built lead scoring system based on engagement metrics<br/>
+                       • <strong>Results:</strong> 450 leads processed, 35% conversion increase, 120 hours saved monthly</p>
+                </div>
+                <div class="resume-item" style="margin-top: 20px;">
+                    <h3>API Data Extraction Pipeline | Complex Integration Architecture</h3>
+                    <p>SaaS Company | 1 week | $500 | Completed: March 2026</p>
+                    <p style="margin-top: 8px;">• Designed complex Make.com scenario with nested API data extraction<br/>
+                       • Implemented real-time sync to Google Sheets with error handling<br/>
+                       • Built data validation layer and automated daily report generation<br/>
+                       • <strong>Results:</strong> 5,000+ data points synced daily, 2-hour to 2-minute execution</p>
+                </div>
+                <div class="resume-item" style="margin-top: 20px;">
+                    <h3>WhatsApp Bot Onboarding System | Multi-Platform Orchestration</h3>
+                    <p>B2B Skincare Distributor | 2.5 weeks | $1,500 | Completed: April 2026</p>
+                    <p style="margin-top: 8px;">• Orchestrated GoHighLevel WhatsApp bot with n8n intelligent routing<br/>
+                       • Integrated Shopify inventory for real-time product availability<br/>
+                       • Automated customer verification and welcome sequences<br/>
+                       • <strong>Results:</strong> 280 customers onboarded, 92% automation rate, 65 support tickets reduced</p>
+                </div>
+                <div class="resume-item" style="margin-top: 20px;">
+                    <h3>Multi-API Workflow System | Advanced System Architecture</h3>
+                    <p>Tech Startup | 2 weeks | $1,200 | Completed: April 2026</p>
+                    <p style="margin-top: 8px;">• Designed 12 interconnected n8n workflows managing 6+ APIs<br/>
+                       • Integrated Stripe, GitHub, Slack, HubSpot, Google Sheets, Segment<br/>
+                       • Implemented webhook architecture with monitoring and alerting<br/>
+                       • <strong>Results:</strong> 8,500+ API calls daily, 99.8% system uptime, zero manual data entry</p>
+                </div>
+                <div class="resume-item" style="margin-top: 20px;">
+                    <h3>Marketing Automation Stack | Full-Funnel Campaign Orchestration</h3>
+                    <p>Growth Marketing Agency | 6 months (ongoing) | $3,000+ | Completed: May 2026</p>
+                    <p style="margin-top: 8px;">• Built multi-platform automation: Make.com, Zapier, Smartlead, GHL, Meta Ads<br/>
+                       • Created lead generation pipeline with AI-powered copywriting<br/>
+                       • Implemented real-time ad spend optimization and performance analytics<br/>
+                       • <strong>Results:</strong> 24+ campaigns deployed, 1,200 leads monthly, $4.50 CPL (vs. $8-12 industry avg)</p>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h2>CERTIFICATIONS</h2>
+                <div class="resume-item">
+                    <h3>Make.com Certified Expert</h3>
+                    <p>Issued: March 2024 | Valid until: March 2027</p>
+                </div>
+                <div class="resume-item" style="margin-top: 10px;">
+                    <h3>Zapier Automation Specialist</h3>
+                    <p>Issued: June 2024 | Valid until: June 2027</p>
+                </div>
+                <div class="resume-item" style="margin-top: 10px;">
+                    <h3>GoHighLevel Certified Consultant</h3>
+                    <p>Issued: January 2024 | Valid until: January 2027</p>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h2>KEY METRICS</h2>
+                <div class="resume-item">
+                    <p><strong>Total Clients Served:</strong> 15+</p>
+                    <p style="margin-top: 8px;"><strong>Featured Projects:</strong> 5+</p>
+                    <p style="margin-top: 8px;"><strong>Client Satisfaction Rate:</strong> 98%</p>
+                    <p style="margin-top: 8px;"><strong>Repeat Business Rate:</strong> 73%</p>
+                    <p style="margin-top: 8px;"><strong>Average Project Duration:</strong> 2.5 weeks</p>
+                    <p style="margin-top: 8px;"><strong>Years in Automation:</strong> 3+</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>⚡ AUTOMATION.LABS | Available for missions on Upwork, Fiverr & Direct</p>
+        <p style="margin-top: 10px; font-size: 12px;">📧 kshitijsharmakota@gmail.com</p>
+    </footer>
+
+    <script>
+        // Particle generation - Enhanced
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            for (let i = 0; i < 120; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle' + (Math.random() > 0.7 ? ' cyan' : '');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.width = (Math.random() * 2 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mouse glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.mouse-glow');
+            glow.style.display = 'block';
+            glow.style.left = (e.clientX - 150) + 'px';
+            glow.style.top = (e.clientY - 150) + 'px';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            document.querySelector('.mouse-glow').style.display = 'none';
+        });
+
+
+        // Resume Modal Functions
+        function openResume() {
+            document.getElementById('resumeModal').style.display = 'block';
+        }
+
+        function closeResume() {
+            document.getElementById('resumeModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('resumeModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Scroll to contact form
+        function scrollToContact() {
+            document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Form submission
+        function submitForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Email data to be sent
+            const emailData = {
+                name: name,
+                email: email,
+                message: message,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Using Formspree (free service that sends emails)
+            fetch('https://formspree.io/f/mbdwkdlo', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('contactForm').style.display = 'none';
+                    setTimeout(() => {
+                        document.getElementById('contact-section').style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'none';
+                        document.getElementById('contactForm').style.display = 'block';
+                    }, 2000);
+                }
+            })
+            .catch(error => alert('Error sending message. Please try again.'));
+        }
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
